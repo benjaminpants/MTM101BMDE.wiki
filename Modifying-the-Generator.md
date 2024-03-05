@@ -16,9 +16,12 @@ This should be used for methods that override the majority of the generator prop
 ### Override
 This should be used for overriding only certain properties of the generator, such as changing exit counts.
 
-Use with caution.
 ### Addend
 This should be used for adding onto already existing properties, such as adding characters or items. Most mods will be using this.
+### Finalizer
+Useful for removing things that might've been added or changed by other mods, or if for one reason or another you need the final say on something.
+
+_**Use with caution.**_
 
 # Methods
 This section will cover the two methods you'll be using.

@@ -1,0 +1,43 @@
+# Introduction
+You very likely will want to modify the level generator in some way by changing the properties of it's LevelObject.
+The issue with this is that it can be very destructive to do so if you don't know what you are doing.
+
+Preventing this entirely is impossible, however the API provides some functionality to make the process of modifying LevelObjects easier.
+
+# The `GeneratorManagement` Class
+The `GeneratorManagement` class is included in the `MTM101BaldAPI.Registers` namespace.
+
+It includes a register and invoke function. One is for registering a method to be called, and the other is to invoke other mods registers.
+
+## GenerationModType Enum
+In order to improve mod compatibility, this enum determines the order at which methods will be invoked.
+### GenerationModType.Base
+This should be used for methods that override the majority of the generator properties, almost completely transforming the level.
+### Override
+This should be used for overriding only certain properties of the generator, such as changing exit counts.
+
+Use with caution.
+### Addend
+This should be used for adding onto already existing properties, such as adding characters or items. Most mods will be using this.
+
+# Methods
+This section will cover the two methods you'll be using.
+
+## `void Register(BaseUnityPlugin plug, GenerationModType type, Action<string, int, LevelObject> action)`
+This will register a level generator action.
+
+The parameters for the action are as follows:
+1. string - The level's name (F1, F2, F3, etc)
+2. int - The levels' numeric ID.
+3. LevelObject - The level object itself.
+
+When you make changes to a level object, you must call `.MarkAsNeverUnload()` to make sure the object doesn't unload and reset when the scene changes.
+
+## `void Invoke(string name, int floorNumber, LevelObject obj)`
+This is used to invoke all generator register functions.
+
+This comes in handy if you decide to create an entirely new LevelObject, and you want other mods to be properly compatible with it.
+
+If you wish for certain stuff to stay the same, you can always change fields back once the mods are done.
+
+**Do not call this within a generator register, that will cause an infinite loop!**

@@ -11,7 +11,7 @@ It includes a register and invoke function. One is for registering a method to b
 
 ## GenerationModType Enum
 In order to improve mod compatibility, this enum determines the order at which methods will be invoked.
-### GenerationModType.Base
+### Base
 This should be used for methods that override the majority of the generator properties, almost completely transforming the level.
 ### Override
 This should be used for overriding only certain properties of the generator, such as changing exit counts.

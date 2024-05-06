@@ -10,11 +10,15 @@ Of course, the API provides a useful system for this exact problem.
 # The Register System
 The API provides the following function for ensuring a moment in time where all of the game's assets are loaded in memory.
 
-`LoadingEvents.RegisterOnAssetsLoaded(Action toRegister, bool post)`
+`LoadingEvents.RegisterOnAssetsLoaded(PluginInfo info, Action toRegister, bool post)`
 
 Passing in an action (a void function) will cause it to be called when all assets are loaded into memory.
 
 Set post to true if your mod does something that absolutely requires its register function to run last. This won't guarantee it'll run last, but it will guarantee it will run after all the non post functions.
+
+Note that post runs after all the generation changes have been made! This shouldn't change much, just keep this in mind.
+
+TODO: Write documentation on the other variants of LoadingEvents.RegisterOnAssetsLoaded
 
 Post also is called after the API has applied all the [generator patches](generator_management).
 

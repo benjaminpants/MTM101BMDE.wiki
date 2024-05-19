@@ -20,7 +20,7 @@ Note that post runs after all the generation changes have been made! This should
 
 TODO: Write documentation on the other variants of LoadingEvents.RegisterOnAssetsLoaded
 
-Post also is called after the API has applied all the [generator patches](generator_management).
+Post also is called after the API has applied all the [generator patches](Modifying-the-Generator).
 
 # Preventing unloading/resetting of modified ScriptableObjects
 If you have modified an already existing ScriptableObject, you might have noticed that after entering a game and exiting, it got reset! This can be solved by calling `.MarkAsNeverUnload()`, a function added by the API!

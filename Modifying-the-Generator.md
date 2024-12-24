@@ -26,17 +26,17 @@ _**Use with caution.**_
 # Methods
 This section will cover the two methods you'll be using.
 
-## `void Register(BaseUnityPlugin plug, GenerationModType type, Action<string, int, CustomLevelObject> action)`
+## `void Register(BaseUnityPlugin plug, GenerationModType type, Action<string, int, SceneObject> action)`
 This will register a level generator action.
 
 The parameters for the action are as follows:
 1. string - The level's name (F1, F2, F3, etc)
 2. int - The levels' numeric ID.
-3. CustomLevelObject - The level object itself.
+3. SceneObject - The scene object for the randomly generated level.
 
 When you make changes to a level object, you must call `.MarkAsNeverUnload()` to make sure the object doesn't unload and reset when the scene changes.
 
-## `void Invoke(string name, int floorNumber, CustomLevelObject obj)`
+## `void Invoke(string name, int floorNumber, SceneObject obj)`
 This is used to invoke all generator register functions.
 
 This comes in handy if you decide to create an entirely new LevelObject, and you want other mods to be properly compatible with it.

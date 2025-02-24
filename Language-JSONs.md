@@ -1,3 +1,5 @@
+### **LANGUAGE STUFF IS NO LONGER AUTOMATIC! THIS PAGE IS OUT OF DATE!**
+
 Language JSONs are likely something you are already familiar with. The ones the base game uses are included in `BALDI_Data/StreamingAssets/Subtitles_En.json`
 
 The API includes a built in Language Extender functionality, which unlike loading textures or Audioclips, is entirely automatic by default.

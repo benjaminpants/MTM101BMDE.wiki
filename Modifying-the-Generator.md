@@ -45,4 +45,5 @@ If you wish for certain stuff to stay the same, you can always change fields bac
 
 **Do not call this within a generator register, that will cause an infinite loop!**
 
-`GetCustomLevelObjects` is a useful extension method that gets all of the LevelObjects for the specified SceneObject (casted already to CustomLevelObjects)
+## `SceneObject.GetCustomLevelObjects()`
+A useful method that gets all of the LevelObjects for the specified SceneObject (casted already to CustomLevelObjects)

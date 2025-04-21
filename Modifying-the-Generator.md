@@ -11,6 +11,8 @@ It includes a register and invoke function. One is for registering a method to b
 
 ## GenerationModType Enum
 In order to improve mod compatibility, this enum determines the order at which methods will be invoked.
+### Preparation
+This should only be used for adding entirely new potential LevelObjects
 ### Base
 This should be used for methods that override the majority of the generator properties, almost completely transforming the level.
 ### Override
@@ -30,17 +32,17 @@ This section will cover the two methods you'll be using.
 This will register a level generator action.
 
 The parameters for the action are as follows:
-1. string - The level's name (F1, F2, F3, etc)
+1. string - The level's name (F1, F2, F3, F4, F5, etc)
 2. int - The levels' numeric ID.
 3. SceneObject - The scene object for the randomly generated level.
 
 When you make changes to a level object, you must call `.MarkAsNeverUnload()` to make sure the object doesn't unload and reset when the scene changes.
 
 ## `void Invoke(string name, int floorNumber, SceneObject obj)`
-This is used to invoke all generator register functions.
-
-This comes in handy if you decide to create an entirely new LevelObject, and you want other mods to be properly compatible with it.
+This is used to invoke all generator register functions. Use this if you are making an entirely new SceneObject
 
 If you wish for certain stuff to stay the same, you can always change fields back once the mods are done.
 
 **Do not call this within a generator register, that will cause an infinite loop!**
+
+`GetCustomLevelObjects` is a useful extension method that gets all of the LevelObjects for the specified SceneObject (casted already to CustomLevelObjects)

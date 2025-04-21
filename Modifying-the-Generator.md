@@ -26,7 +26,7 @@ Useful for removing things that might've been added or changed by other mods, or
 _**Use with caution.**_
 
 # Methods
-This section will cover the two methods you'll be using.
+This section will cover the methods you'll be using.
 
 ## `void Register(BaseUnityPlugin plug, GenerationModType type, Action<string, int, SceneObject> action)`
 This will register a level generator action.

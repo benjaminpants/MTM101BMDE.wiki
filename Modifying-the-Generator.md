@@ -37,6 +37,7 @@ The parameters for the action are as follows:
 3. SceneObject - The scene object for the randomly generated level.
 
 When you make changes to a level object, you must call `.MarkAsNeverUnload()` to make sure the object doesn't unload and reset when the scene changes.
+You also should also call `CustomLevelObject.MarkAsModifiedByMod(PluginInfo info)` to mark a LevelObject as modified, and check it with `CustomLevelObject.IsModifiedByMod(PluginInfo)` to check if you have modified that CustomLevelObject already. Note that these methods automatically have the current loading stage (such as Addend) passed to them.
 
 ## `void Invoke(string name, int floorNumber, SceneObject obj)`
 This is used to invoke all generator register functions. Use this if you are making an entirely new SceneObject
